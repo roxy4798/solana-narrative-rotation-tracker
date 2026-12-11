@@ -1,0 +1,27 @@
+1
+00:00:03,000 --> 00:00:13,460
+Crypto Twitter argues about narratives all day. AI is back. Memes are dead. But nobody shows the money moving. This dashboard measures it.
+
+2
+00:00:13,460 --> 00:00:31,360
+The Solana Narrative Rotation Tracker follows seven Solana stories — DeFi, RWA, AI, DePIN, Solana Meme, Gaming, and Payments — week by week, using market-cap share from CoinGecko data.
+
+3
+00:00:31,360 --> 00:00:43,140
+Solana is at sixty dollars eighty-eight. Down ten percent on the week. The whole market is down — so the question is not up or down. It is where the money went.
+
+4
+00:00:43,140 --> 00:01:13,860
+Seven narratives. A hundred and twenty-nine billion dollars tracked. DeFi is still the biggest slice at forty-two point eight percent. RWA is right behind at forty-two point one. But over five weeks, RWA rose from forty point one to forty-five percent, while DeFi fell from forty-five point five to forty-one point six. RWA overtook DeFi — in a down week. That is rotation, not growth.
+
+5
+00:01:13,860 --> 00:01:35,820
+A chart shows what happened. The weekly note explains it in plain language — written by a pipeline, not by a person. It collects the data, drafts the note, then a fact-check verifies every number against the source before it is shown. If a number does not match, the sentence is dropped. The note cannot hallucinate.
+
+6
+00:01:35,820 --> 00:01:54,760
+Click any sector for its top ten coins. And onchain — trending Solana pools from GeckoTerminal, with real twenty-four-hour volumes. The Solana ecosystem top ten refreshes live, or falls back to a labelled snapshot instead of inventing a number.
+
+7
+00:01:54,760 --> 00:02:06,690
+Everything is reproducible. Re-fetch the snapshot from the live CoinGecko API, and the tests validate the real data and its fact-checked note. Data by CoinGecko.
