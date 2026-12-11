@@ -3,12 +3,14 @@
 // 1920x1080, so the footage matches the voiceover beat-for-beat.
 // Run after `npm run preview` is serving on :4173:  node scripts/record-demo.mjs
 // Also captures the 3 README screenshots.
-import { chromium } from 'playwright';
+
 import { mkdirSync, readFileSync } from 'node:fs';
+import { chromium } from 'playwright';
 
 const BASE = process.env.SCREENSHOT_URL || 'http://127.0.0.1:4173/';
 const timings = JSON.parse(readFileSync('video/timings.json', 'utf-8'));
-const dur = (name) => timings.segments.find((s) => s.name === name)?.duration ?? 10;
+const dur = (name) =>
+  timings.segments.find((s) => s.name === name)?.duration ?? 10;
 
 async function segment(browser, name, actions) {
   const ctx = await browser.newContext({
@@ -17,8 +19,15 @@ async function segment(browser, name, actions) {
   });
   const page = await ctx.newPage();
   await page.goto(BASE, { waitUntil: 'networkidle' });
-  await page.getByTestId('table-panel').locator('tbody tr').nth(6).waitFor({ timeout: 30000 });
-  await page.getByTestId('note-panel').getByText('Fact-check passed', { timeout: 30000 }).waitFor();
+  await page
+    .getByTestId('table-panel')
+    .locator('tbody tr')
+    .nth(6)
+    .waitFor({ timeout: 30000 });
+  await page
+    .getByTestId('note-panel')
+    .getByText('Fact-check passed', { timeout: 30000 })
+    .waitFor();
   await page.waitForTimeout(800);
   await actions(page);
   await ctx.close(); // flushes the video file
@@ -29,7 +38,8 @@ async function main() {
   mkdirSync('video/clips', { recursive: true });
   mkdirSync('screenshots', { recursive: true });
   const browser = await chromium.launch({
-    executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined,
+    executablePath:
+      process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined,
   });
 
   // Seg 1 — intro: header + SOL card
@@ -70,7 +80,9 @@ async function main() {
   await segment(browser, 'note', async (page) => {
     await page.getByTestId('note-panel').scrollIntoViewIfNeeded();
     await page.waitForTimeout(1000);
-    await page.getByTestId('note-panel').screenshot({ path: 'screenshots/02-weekly-note.png' });
+    await page
+      .getByTestId('note-panel')
+      .screenshot({ path: 'screenshots/02-weekly-note.png' });
     await page.waitForTimeout((dur('note') - 1) * 1000);
   });
 
@@ -79,7 +91,9 @@ async function main() {
     await page.getByTestId('table-panel').locator('tbody tr').nth(1).click();
     await page.getByTestId('sector-panel').scrollIntoViewIfNeeded();
     await page.waitForTimeout(800);
-    await page.getByTestId('sector-panel').screenshot({ path: 'screenshots/03-sector-detail.png' });
+    await page
+      .getByTestId('sector-panel')
+      .screenshot({ path: 'screenshots/03-sector-detail.png' });
     await page.waitForTimeout((dur('detail') - 1) * 0.4 * 1000);
     await page.getByTestId('pools-panel').scrollIntoViewIfNeeded();
     await page.waitForTimeout((dur('detail') - 1) * 0.6 * 1000);

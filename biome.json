@@ -9,6 +9,10 @@
     {
       "includes": ["src/index.css"],
       "linter": { "rules": { "style": { "noDescendingSpecificity": "off" } } }
+    },
+    {
+      "includes": ["**/*.md", "video/**"],
+      "formatter": { "enabled": false }
     }
   ],
   "vcs": { "clientKind": "git", "enabled": true, "useIgnoreFile": true }
